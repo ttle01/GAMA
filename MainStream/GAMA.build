@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<project name="GAMA" default="build">
+	<!-- Définition des propriétés utilisées pour le build -->
+	<property name="SolutionFilePath" value="REALISATION/GAMA.sln"/>
+	<property name="ProductName" value="GAMA"/>
+	<property name="VcVersion" value="2019"/>	
+	<property name="Platform" value="x86"/>
+	<property name="MsiOutputDir" value="Output/bin/Setup/msi" />
+	<!-- <property name="ConfigurationPackage" value="Release" /> -->
+	<!-- <property name="MsiOutputDir" value="Delivery/Release" /> -->
+
+	<!-- Importation des scripts de Setup NAnt de CITools -->
+	<include buildfile="CITools/NAnt/SetUp.config.xml"/>
+	<include buildfile="NAnt/PublishInstallCertificate.xml"/>
+	<include buildfile="NAnt/SyncSDKs.xml"/>
+	
+	<!-- Définition des cibles (targets) -->
+	<!-- Efface les éléments ont été créés par les exécutions préalables de ce script -->
+	<target name="clean">
+		<call target="CIToolsCleanDebug"/>
+		<call target="CIToolsCleanRelease"/>
+		<call target="CIToolsCleanPackage"/>
+		<call target="CIToolsClean"/>
+	</target>
+
+	<target name="sync">
+		<call target="SyncSDKs"/>
+		<call target="CIToolsSyncSDK"/>
+	</target>
+	
+	<!-- Construit tous les binaires de la solution $SolutionFileName -->
+	<target name="build">
+		<call target="CIToolsBuild"/>
+	</target>
+	
+
+	<!-- Exécute les test -->
+	<target name="test" depends="build">
+		<!-- Spécifier les namespaces à inspecter lors de la couverture de code
+		<property name="CoverageFilters" value="-filter:+[AVIDESDK]* -filter:+[AVIDECommon]*"/>
+		-->
+		<call target="CIToolsTest"/>
+	</target>
+
+	<!-- Bâtit la documentation à l'aide de Doxygen -->
+	<target name="doc">
+		<!-- <call target="CIToolsDoc"/> -->
+	</target>
+
+	<!-- Construit le rapport de couverture suite à l'exécution des test -->
+	<target name="coverage" depends="test">
+		<call target="CIToolsCoverage"/>
+	</target>
+
+	<!-- Crée les packages .msi et le package de sources. -->
+	<!-- La solution doit avoir une configuration nommée SetupMSI -->
+	<target name="package">
+		<call target="CIToolsPackage"/>
+		<call target="PackageCustomFiles"/>
+	</target>
+
+	<target name="PackageCustomFiles">
+		<fileset id="msm.files" basedir="${OutputDir}">
+			<!-- ** means any depth; then look for *.msm within those directories -->
+			<include name="**/${msm.output.dir}/*.msm" />
+		</fileset>
+		<fileset id="gama.client.file" basedir="${OutputDir}">
+			<!-- ** means any depth; then look for *.msm within those directories -->
+			<include name="**/${gama.client.filepath}" />
+		</fileset>	
+		
+		<foreach item="File" property="msmfilename">
+		    <in>
+				<items refid="msm.files"/>
+			</in>
+			<do>
+				<property name="PublishList" value="${msmfilename},${PublishList}"/>
+			</do>
+		</foreach>
+		<foreach item="File" property="gamaClientFilename">
+		    <in>
+				<items refid="gama.client.file"/>
+			</in>
+			<do>
+				<property name="PublishList" value="${gamaClientFilename},${PublishList}"/>
+			</do>
+		</foreach>		
+  	  <echo message="-- PublishList: ${PublishList}" />
+	</target>
+
+	<!-- Effectue la publication des packages et les meta-infos du build dans l'emplacement de publication -->
+    <target name="publish" depends="sync,test,coverage,doc,package,PublishInstallCertificate">
+		<property name="SymbolPublishList" value="${OutputDir}\*.pdb,${SymbolPublishList}"/>		
+		<call target="CIToolsPublish"/>
+		<call target="CIToolsPublishSymbol"/>
+		<call target="CIToolsSyncSDKSubmit"/>
+	</target>
+
+	<!-- Importation des scripts de TearDown NAnt de CITools -->
+	<include buildfile="CITools/NAnt/TearDown.config.xml"/>
+</project>

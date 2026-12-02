@@ -1,0 +1,46 @@
+<!--
+	============================================================================
+	IMPORTANT !!!!!!!!!!
+	Ce fichier est lu par ces fichiers
+		Solution\Tools\Product\Info.cs
+	
+	Si des modifications au schéma sont apportées
+	les fichiers listés plus haut doivent être modifiés en conséquence
+	============================================================================
+-->
+<products>
+	<product name="GAMA"> 
+		<version>1.0.0</version>
+		<version-type/>
+		<assemblies>
+			<assembly name="GAMA.Client">
+				<assembly-version>1.0.0</assembly-version> 
+				<assembly-file-version>1.0.0</assembly-file-version> 
+			</assembly>
+			<assembly name="GAMA.Client.Injection">
+				<assembly-version>1.0.0</assembly-version> 
+				<assembly-file-version>1.0.0</assembly-file-version> 
+			</assembly>
+			<assembly name="GAMA.Client.Injection.Tests">
+				<assembly-version>1.0.0</assembly-version> 
+				<assembly-file-version>1.0.0</assembly-file-version> 
+			</assembly>
+			<assembly name="GAMA.Mediator">
+				<assembly-version>1.0.0</assembly-version> 
+				<assembly-file-version>1.0.0</assembly-file-version> 
+			</assembly>
+			<assembly name="GAMA.Sandbox">
+				<assembly-version>1.0.0</assembly-version> 
+				<assembly-file-version>1.0.0</assembly-file-version> 
+			</assembly>
+			<assembly name="GAMA.Toolbar">
+				<assembly-version>1.0.0</assembly-version> 
+				<assembly-file-version>1.0.0</assembly-file-version> 
+			</assembly>
+			<assembly name="GAMA.Tracing">
+				<assembly-version>1.0.0</assembly-version> 
+				<assembly-file-version>1.0.0</assembly-file-version> 
+			</assembly>
+		</assemblies>
+	</product>
+</products>

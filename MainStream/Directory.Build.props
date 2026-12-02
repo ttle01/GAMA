@@ -1,0 +1,6 @@
+<!-- To make the compiler use the latest C# version -->
+<Project>
+ <PropertyGroup>
+   <LangVersion>latest</LangVersion>
+ </PropertyGroup>
+</Project>

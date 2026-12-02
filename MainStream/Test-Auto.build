@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<project name="GOI" default="autoit-build">
+	<!-- Définition des propriétés utilisées pour le build -->
+	<property name="SolutionFilePath" value="realisation/ALSTOM.STM.OIM.sln"/>
+	<property name="ProductName" value="GOI"/>
+	<property name="VcVersion" value="2019"/>	
+	<property name="Platform" value="x86"/>
+	<property name="MsiOutputDir" value="Output/bin/Release/wix/fr-CA" />
+	
+	<!-- Importation des scripts de Setup NAnt de CITools -->
+	<include buildfile="CITools/NAnt/SetUp.config.xml"/>
+	<include buildfile="NAnt/PublishSDK.xml"/>
+
+	<property name="PublishOutputDir" value="${path::combine(path::combine(RootPublishDir, Version), 'Test-Auto')}"/>
+	
+	<target name="autoit-build">
+		<property name="CIToolsAutoitSrc" value="Test-Auto/"/>
+		<call target="CIToolsAutoitBuild"/>
+	</target>
+	
+	<target name="publish" depends="autoit-build">
+		<call target="CIToolsPublish"/>
+	</target>
+
+</project>
