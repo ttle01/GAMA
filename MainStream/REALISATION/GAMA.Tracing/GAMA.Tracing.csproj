@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <VersionXmlFile>..\..\version.xml</VersionXmlFile>
+    <CIToolsDir>..\..\CITools</CIToolsDir>
+    <ProductName>GAMA</ProductName>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>..\GAMA Strong Name KeyPair.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <Import Project="$(CIToolsDir)\VisualStudio\Include.proj" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{FD642D60-8FCB-4B45-B399-4D66471221B6}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>GAMA.Tracing</RootNamespace>
+    <AssemblyName>GAMA.Tracing</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'SetupMSI|AnyCPU'">
+    <OutputPath>bin\Setup\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'SetupMSI|x86'">
+    <OutputPath>bin\Setup\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ALSTOM.INFRAICC.CommonServices.Diagnostics.Client">
+      <HintPath>..\..\External\INFRAICC\bin\ALSTOM.INFRAICC.CommonServices.Diagnostics.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="ALSTOM.INFRAICC.CommonServices.Logging.Client">
+      <HintPath>..\..\External\INFRAICC\bin\ALSTOM.INFRAICC.CommonServices.Logging.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="ALSTOM.INFRAICC.CommonServices.Logging.Shared, Version=1.11.0.0, Culture=neutral, PublicKeyToken=577bcf920523ea25, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\External\INFRAICC\bin\ALSTOM.INFRAICC.CommonServices.Logging.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="ALSTOM.INFRAICC.Core.Hosts.Base">
+      <HintPath>..\..\External\INFRAICC\bin\ALSTOM.INFRAICC.Core.Hosts.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="ALSTOM.INFRAICC.Core.Shared">
+      <HintPath>..\..\External\INFRAICC\bin\ALSTOM.INFRAICC.Core.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=2.0.12.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\External\log4net\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ApplicationLog.cs" />
+    <Compile Include="Controllers\Logger.cs" />
+    <Compile Include="IICCComposedHostBaseUtilities.cs" />
+    <Compile Include="Log4NetUtils.cs" />
+    <Compile Include="LogExtension.cs">
+      <DependentUpon>LogExtension.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="LogExtension.Designer.cs">
+      <DependentUpon>LogExtension.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Log4NetFileSwitcher.cs" />
+    <Compile Include="OperationalLog.cs" />
+    <Compile Include="StopWatchExtensions.cs" />
+    <Compile Include="Appenders\AsyncAppender.cs" />
+    <Compile Include="Appenders\AsyncForwardingAppender.cs" />
+    <Compile Include="Appenders\InfraHostBaseAppender.cs" />
+    <Compile Include="Controllers\TraceHelper.cs" />
+    <Compile Include="Controllers\TraceItem.cs" />
+    <Compile Include="Controllers\Tracer.cs" />
+    <Compile Include="Controllers\TracerMessageValueExtensions.cs" />
+    <Compile Include="Patterns\TraceItemPatternLayout.cs" />
+    <Compile Include="XmlDocumentSerializable.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\GAMA Strong Name KeyPair.snk">
+      <Link>GAMA Strong Name KeyPair.snk</Link>
+    </None>
+    <None Include="LogExtension.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="LogExtension.xsx">
+      <DependentUpon>LogExtension.xsd</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Properties\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

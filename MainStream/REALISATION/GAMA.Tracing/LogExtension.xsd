@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="JournalXmlExtension" targetNamespace="http://tempuri.org/JournalXmlExtension.xsd" elementFormDefault="qualified" xmlns="http://tempuri.org/JournalXmlExtension.xsd" xmlns:mstns="http://tempuri.org/JournalXmlExtension.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:complexType name="ExtendedInfo">
+		<xs:sequence>
+			<xs:element name="Name" type="xs:string" minOccurs="1" maxOccurs="1" />
+			<xs:element name="Value" type="xs:string" minOccurs="1" maxOccurs="1" />
+			<xs:element name="Order" type="xs:int" minOccurs="0" maxOccurs="1" nillable="true" />
+			<xs:element name="IsModified" type="xs:boolean" minOccurs="0" maxOccurs="1" nillable="true" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="StateChangeInfo">
+		<xs:sequence>
+			<xs:element name="PreviousState" type="xs:string" maxOccurs="1" minOccurs="1" />
+			<xs:element name="NewState" type="xs:string" maxOccurs="1" minOccurs="1" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="LogExtension">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="DomainCode" type="ExtendedInfo" minOccurs="0" maxOccurs="3" />
+				<xs:element name="StateChange" type="StateChangeInfo" minOccurs="0" maxOccurs="1">
+				</xs:element>
+				<xs:element name="ExtendedInfo" type="ExtendedInfo" minOccurs="0" maxOccurs="unbounded" />
+				<xs:element name="ObjectInfo" type="ObjectInfo" minOccurs="0" maxOccurs="1" />
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="ObjectInfo">
+		<xs:sequence>
+			<xs:element name="Name" type="xs:string" minOccurs="1" maxOccurs="1" />
+			<xs:element name="Version" type="xs:string" minOccurs="1" maxOccurs="1" />
+			<xs:element name="Object" type="xs:string" minOccurs="1" maxOccurs="1" />
+			<xs:element name="SubSystemName" type="xs:string" />
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>
