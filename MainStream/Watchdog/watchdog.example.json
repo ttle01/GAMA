@@ -1,0 +1,15 @@
+{
+  "ApplicationsRoot": "C:\\Program Files\\Example",
+  "MaintenanceRoot": "C:\\ProgramData\\GAMA Watchdog\\maintenance",
+  "UserSid": "S-1-5-21-REPLACE-WITH-USER-SID",
+  "SessionId": 1,
+  "PollSeconds": 10,
+  "Applications": [
+    {
+      "Id": "SampleApp",
+      "Executable": "SampleApp\\SampleApp.exe",
+      "Settings": "SampleApp\\appsettings.json",
+      "Arguments": ""
+    }
+  ]
+}
